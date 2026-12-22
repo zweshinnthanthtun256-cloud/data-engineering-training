@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-surface: 244 246 250;
+  --c-panel: 255 255 255;
+  --c-elevated: 255 255 255;
+  --c-line: 224 231 239;
+  --c-body: 15 23 42;
+  --c-muted: 90 106 128;
+  color-scheme: light;
+}
+
+.dark {
+  --c-surface: 8 13 24;
+  --c-panel: 13 20 33;
+  --c-elevated: 18 27 43;
+  --c-line: 31 43 61;
+  --c-body: 226 232 240;
+  --c-muted: 144 161 184;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-surface text-body font-sans antialiased;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.mm {
+  @apply font-myanmar;
+  line-height: 1.95;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: rgb(8 164 232 / 0.28);
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(8 164 232 / 0.85);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Thin, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-line)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-line));
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-panel shadow-card;
+  }
+  .card-hover {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/60 hover:shadow-lift;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-500 active:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-panel text-body hover:border-brand-400/60 hover:text-brand-400;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:bg-elevated hover:text-body;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-elevated px-2.5 py-0.5 text-xs font-medium text-muted;
+  }
+  .label-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-400;
+  }
+  .prose-mm p + p {
+    @apply mt-3;
+  }
+  .section-title {
+    @apply flex items-center gap-2.5 text-lg font-bold tracking-tight text-body;
+  }
+}
+
+/* Mermaid SVG sizing */
+.mermaid-host svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prism code */
+pre.code-block {
+  margin: 0;
+  background: transparent !important;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
